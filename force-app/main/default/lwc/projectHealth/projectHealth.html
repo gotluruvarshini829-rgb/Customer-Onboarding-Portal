@@ -1,0 +1,43 @@
+<template>
+    <lightning-card title="Project Health Dashboard" icon-name="standard:dashboard">
+        <div class="slds-p-around_medium">
+
+            <div class="slds-m-bottom_medium">
+                <h2 class="slds-text-heading_medium">
+                    High-Risk Projects
+                </h2>
+                <p class="slds-text-color_weak">
+                    Projects requiring attention and monitoring.
+                </p>
+            </div>
+
+            <template if:true={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading project health">
+                </lightning-spinner>
+            </template>
+
+            <template if:true={hasProjects}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={projects}
+                    columns={columns}
+                    hide-checkbox-column>
+                </lightning-datatable>
+            </template>
+
+            <template if:true={hasNoProjects}>
+                <div class="slds-box slds-theme_success slds-m-top_medium">
+                    No high-risk projects found.
+                </div>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-m-top_medium">
+                    {error}
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

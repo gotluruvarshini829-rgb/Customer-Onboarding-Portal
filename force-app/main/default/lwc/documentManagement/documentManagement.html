@@ -1,0 +1,80 @@
+<template>
+    <lightning-card title="Document Management" icon-name="standard:document">
+
+        <div class="slds-p-around_medium">
+
+            <div class="slds-grid slds-grid_align-spread slds-m-bottom_medium">
+                <h2 class="slds-text-heading_medium">
+                    Pending Documents
+                </h2>
+
+                <lightning-button
+                    label="Refresh"
+                    icon-name="utility:refresh"
+                    onclick={handleRefresh}>
+                </lightning-button>
+            </div>
+
+            <template if:true={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading documents">
+                </lightning-spinner>
+            </template>
+
+            <template if:true={hasDocuments}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={documents}
+                    columns={columns}
+                    max-row-selection="1"
+                    onrowselection={handleRowSelection}>
+                </lightning-datatable>
+
+                <div class="slds-m-top_large">
+
+                    <lightning-combobox
+                        label="Verification Decision"
+                        value={decision}
+                        options={decisionOptions}
+                        placeholder="Select decision"
+                        onchange={handleDecisionChange}>
+                    </lightning-combobox>
+
+                    <lightning-textarea
+                        label="Verification Comments"
+                        value={comments}
+                        placeholder="Enter verification comments..."
+                        onchange={handleCommentsChange}
+                        class="slds-m-top_medium">
+                    </lightning-textarea>
+
+                    <div class="slds-m-top_medium">
+                        <lightning-button
+                            label="Submit Verification"
+                            variant="brand"
+                            onclick={handleSubmit}
+                            disabled={isSubmitDisabled}>
+                        </lightning-button>
+                    </div>
+
+                </div>
+            </template>
+
+            <template if:false={hasDocuments}>
+                <template if:false={isLoading}>
+                    <p class="slds-text-color_weak slds-m-top_medium">
+                        No pending documents found.
+                    </p>
+                </template>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-m-top_medium">
+                    {errorMessage}
+                </div>
+            </template>
+
+        </div>
+
+    </lightning-card>
+</template>

@@ -1,0 +1,61 @@
+<template>
+    <lightning-card title="Project Search" icon-name="standard:search">
+        <div class="slds-p-around_medium">
+
+            <div class="slds-grid slds-gutters slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-large-size_8-of-12">
+                    <lightning-input
+                        label="Search Project"
+                        placeholder="Enter project number or name"
+                        value={searchText}
+                        onchange={handleSearchChange}>
+                    </lightning-input>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-large-size_4-of-12 slds-m-top_large">
+                    <lightning-button
+                        label="Search"
+                        variant="brand"
+                        onclick={handleSearch}>
+                    </lightning-button>
+
+                    <lightning-button
+                        label="Clear"
+                        class="slds-m-left_small"
+                        onclick={handleClear}>
+                    </lightning-button>
+                </div>
+            </div>
+
+            <template if:true={isLoading}>
+                <lightning-spinner
+                    alternative-text="Searching projects">
+                </lightning-spinner>
+            </template>
+
+            <template if:true={hasProjects}>
+                <div class="slds-m-top_large">
+                    <lightning-datatable
+                        key-field="Id"
+                        data={projects}
+                        columns={columns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </div>
+            </template>
+
+            <template if:true={showNoResults}>
+                <p class="slds-text-color_weak slds-m-top_large">
+                    No matching projects found.
+                </p>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-m-top_medium">
+                    {error}
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
